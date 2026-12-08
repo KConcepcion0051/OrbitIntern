@@ -1,0 +1,21 @@
+[
+  {
+    "id": "simplify",
+    "name": "Simplify / Pitt CSC",
+    "type": "github",
+    "category": "Community",
+    "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",
+    "homepage": "https://github.com/SimplifyJobs/Summer2027-Internships",
+    "category_fields": {
+      "Software": ["computer_science"],
+      "Software Engineering": ["computer_science"],
+      "AI/ML/Data": ["data_science"],
+      "Data Science, AI & Machine Learning": ["data_science"],
+      "Hardware": ["electrical"],
+      "Hardware Engineering": ["electrical"],
+      "Quant": ["finance"],
+      "Quantitative Finance": ["finance"]
+    },
+    "note": "Community-maintained availability is not employer verification. Review the upstream license before redistributing the feed. Update the season URL as recruiting cycles change. category_fields maps the feed's role category to OrbitIntern fields for relevance scoring."
+  }
+]

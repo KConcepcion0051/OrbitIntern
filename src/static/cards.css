@@ -1,0 +1,28 @@
+.job-card{display:flex;flex-direction:column;padding:23px;min-width:0}
+.job-heading{min-width:0}.job-heading h3{font-size:16px;overflow-wrap:anywhere}.job-heading .company-name{font-size:11px;letter-spacing:.4px}
+.job-top .score-pill{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;min-width:70px;padding:12px 10px}
+.score-pill strong{font-size:23px;font-weight:500;letter-spacing:-1px}.score-pill small{font-size:7px;letter-spacing:1.1px}
+.job-heading .job-meta{font-size:11px;margin-top:11px}.job-meta>span:first-child{overflow-wrap:anywhere}
+.job-logistics{display:grid;grid-template-columns:.9fr 1.35fr .8fr;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:19px 0}
+.job-logistics>div{min-width:0}.job-logistics dt{color:#8b9482;font-size:9px;margin-bottom:7px}.job-logistics dd{font-size:11px;line-height:1.6;margin:0;overflow-wrap:anywhere;color:#55634c}
+.match-reasoning{flex:1}.match-reasoning h4{font-size:11px;font-weight:600;margin:0 0 8px;color:#53684a}
+.match-reasoning p{font-size:11px;line-height:1.7;margin:0;color:#7c8774}.match-reasoning .chips{margin-top:10px}.match-reasoning .chip{font-size:10px;padding:5px 8px}
+.match-reasoning p.evidence-note{font-size:10px;color:#8b9481;margin-top:9px}
+.score-details{margin-top:13px;font-size:10px;color:#849178}.score-details summary{cursor:pointer;list-style-position:inside;text-underline-offset:3px}.score-details summary:hover{color:var(--green)}
+.score-details[open]{padding:12px;background:#f7f9f3;border-radius:6px}.score-details>p{font-size:10px;margin-top:10px}
+.score-breakdown{margin:12px 0 0}.score-breakdown>div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:10px;line-height:1.5}.score-breakdown dd{margin:0;color:#5d7350;white-space:nowrap;font-variant-numeric:tabular-nums}
+.job-card .job-bottom{margin-top:18px}.job-bottom small{line-height:1.6}.job-bottom a{font-size:11px}
+.telemetry li[data-status=fallback]{color:#817551}
+@media(max-width:420px){.job-card{padding:19px}.job-top{gap:10px}.job-heading h3{font-size:15px}.job-top .score-pill{min-width:61px;padding:10px 8px}.score-pill strong{font-size:21px}.job-logistics{gap:10px;grid-template-columns:1fr 1.25fr}.job-logistics>div:last-child{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.job-logistics>div:last-child dt{margin:0}}
+.job-meta .badge.term{background:#eef3f7;color:#5f7489}.job-meta .badge.verified{background:#e9f3e4;color:#4f7a3d}.job-meta .badge.caution{background:#f8f1e3;color:#8a6a2f}
+.fit-notes{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fit-note{display:flex;align-items:center;gap:5px;font-size:10px;line-height:1.4;padding:4px 8px 4px 5px;border-radius:20px;background:#f3f5ef;color:#66725c}
+.fit-note .fit-icon{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;font-size:9px;font-weight:700;background:#dfe6d7;color:#56704a}
+.fit-note.good{background:#edf4e8;color:#4f6c42}.fit-note.warn{background:#f9f0e2;color:#8a6430}.fit-note.warn .fit-icon{background:#efdcbc;color:#8a6430}
+.fit-note.info .fit-icon{background:#e3e8ee;color:#5f7084}
+.skill-row{display:flex;align-items:baseline;gap:10px;margin-top:9px}.skill-row .skill-label{flex:0 0 72px;font-size:10px;color:#8b9482}
+.match-reasoning .skill-row .chips{margin-top:0}.match-reasoning .chip.missing{background:#fbf6ec;border-color:#efe3cb;color:#8a6a2f}
+.score-breakdown .penalty dd{color:#a0623a}
+.check-label{display:flex;align-items:center;gap:6px;font-size:10px;color:#66725c;white-space:nowrap;cursor:pointer}.check-label input{width:auto;margin:0;accent-color:var(--green)}
+.filters{flex-wrap:wrap}
+@media(max-width:420px){.skill-row{flex-direction:column;gap:5px}.skill-row .skill-label{flex:none}}

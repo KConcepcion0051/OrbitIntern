@@ -1,0 +1,9 @@
+{
+  "api_url": "https://data.usajobs.gov/api/search",
+  "search_url": "https://www.usajobs.gov/Search/Results?hp=student&k=internship&p=1",
+  "public_search_url": "https://www.usajobs.gov/Search/ExecuteSearch",
+  "api_params": {"HiringPath": "student", "Keyword": "intern", "ResultsPerPage": 100},
+  "public_params": {"HiringPath": ["student"], "Keyword": "internship", "ResultsPerPage": 25},
+  "max_pages": 10,
+  "note": "Verified 2026-10-13: Search/Results returns HTML, including with format=rss. The keyless adapter uses the public site's search endpoint and its normal CSRF token/session cookie, held in memory. This website endpoint is not a versioned API. Genuine RSS/Atom responses are also supported. Never send API credentials to the public fallback."
+}

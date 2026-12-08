@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Find your next internship through private, local-first discovery and transparent skill matching.">
+  <title>OrbitIntern — Find your trajectory</title>
+  <link rel="icon" href="/static/orbit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/cards.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="header"><a class="brand" href="/" aria-label="OrbitIntern home"><img src="/static/orbit.svg" width="32" height="32" alt="">Orbit<span>Intern</span></a><div class="header-right"><span class="privacy"><i></i> Local-first · Zero retention</span><a href="#how-it-works">How it works <span aria-hidden="true">↗</span></a></div></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">A LITTLE DIRECTION. A WORLD OF POSSIBILITY.</p><h1>Your next chapter.<br><span>Within your orbit.</span></h1><p class="intro-copy">Connect your skills to real internship opportunities.<br>Explore the possibilities. Find your trajectory.</p></div><div class="intro-note"><span class="note-line"></span><p>Built for curiosity.<br>Designed for your future.</p><span class="coordinate">DISCOVERY SYSTEM / 01</span></div></section>
+    <div class="workspace">
+      <section class="profile-panel panel" aria-labelledby="profile-title"><div class="section-label"><span>01 / YOUR STARTING POINT</span><span class="tiny-orbit">◎</span></div><h2 id="profile-title">Set your coordinates</h2><p class="muted">A few details are all you need to get started.</p>
+        <form id="scan-form" method="post" action="/api/scan" enctype="multipart/form-data" autocomplete="off">
+          <label class="dropzone" id="dropzone" for="resume"><span class="upload-icon" aria-hidden="true">↥</span><strong id="file-label">Drop your resume here</strong><span>or <u>browse files</u></span><small>PDF or DOCX · up to 8 MB</small><input id="resume" name="file" type="file" accept=".pdf,.docx" aria-label="Upload resume"></label>
+          <button type="button" id="remove-file" class="text-button" hidden>Remove resume</button>
+          <div class="divider"><span>OR BUILD A QUICK PROFILE</span></div>
+          <label class="field-label" for="field">Field of interest <span>optional with resume</span></label><select id="field" name="field"><option value="">Auto-detect from your skills</option></select>
+          <label class="field-label" for="skills">Your skills <span>optional</span></label><textarea id="skills" name="text" rows="3" maxlength="20000" placeholder="e.g. Python, SolidWorks, MATLAB…"></textarea>
+          <label class="field-label" for="location">State <span>optional</span></label><input id="location" name="location" maxlength="80" placeholder="e.g. Connecticut or CT">
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button class="primary" id="run" type="submit" disabled><span>Find my opportunities</span><span aria-hidden="true">↗</span></button>
+          <button class="secondary full" id="sample" type="submit" disabled>Try a sample scan</button>
+          <p id="scan-startup" class="muted">If the scan buttons stay disabled, enable JavaScript and reload this page.</p>
+          <button class="secondary full" id="cancel" type="button" hidden>Stop scan</button>
+          <p class="privacy-note"><span aria-hidden="true">◇</span> Your resume stays in memory. Never saved.<br>No accounts. No AI. Just your potential.</p>
+        </form>
+      </section>
+      <section class="discovery-panel panel" aria-labelledby="discovery-title"><div class="discovery-header"><div><p class="section-label">02 / EXPLORE THE POSSIBILITIES</p><h2 id="discovery-title">Your opportunity space</h2></div><span id="scan-state" class="status-pill">Ready to discover</span></div>
+        <div class="visual-toolbar"><div class="segmented" role="group" aria-label="Visualization"><button id="force-tab" type="button" aria-pressed="true">⌘ <span>Force topology</span></button><button id="radar-tab" type="button" aria-pressed="false">◎ <span>Sonar radar</span></button></div><span class="live-indicator" id="live-indicator"><i></i> <span>AWAITING SIGNAL</span></span></div>
+        <div class="canvas-wrap"><canvas id="force-canvas" aria-label="Network connecting your profile to source categories and discovered internships" role="img"></canvas><canvas id="radar-canvas" aria-label="Radar with stronger skill matches nearer the center" role="img" hidden></canvas><div id="canvas-caption" class="canvas-caption"><strong>Every great trajectory starts somewhere.</strong><span>Add your profile to watch opportunities come into view.</span></div><span class="canvas-index">ORBIT / LIVE DISCOVERY</span></div>
+        <div class="legend"><span><i class="dot gov"></i> Government</span><span><i class="dot enterprise"></i> Enterprise</span><span><i class="dot regional"></i> Regional</span><span><i class="dot community"></i> Community</span></div>
+        <div class="scan-stats"><div><span id="stat-sources">—</span><small>FEEDS QUERIED</small></div><div><span id="stat-roles">—</span><small>OPEN ROLES</small></div><div><span id="stat-fit">—</span><small>STRONG MATCHES</small></div></div>
+        <details class="telemetry"><summary>Discovery activity <span id="activity-count">Waiting for your profile</span></summary><ol id="activity-log" aria-label="Source activity"></ol></details>
+      </section>
+    </div>
+    <section id="digest" class="panel digest" hidden><details open><summary><span><span class="eyebrow">YOUR DISCOVERY DIGEST</span><strong>A clearer picture of what’s possible.</strong></span><span aria-hidden="true">⌄</span></summary><div id="abstract-flow" class="abstract-flow"></div><div class="digest-footer"><p id="digest-note"></p><div><button class="secondary" id="export-csv">Export CSV ↓</button><button class="secondary" id="export-json">Export JSON ↓</button></div></div></details></section>
+    <section class="results" aria-labelledby="results-title"><div class="results-heading"><div><p class="section-label">03 / TAKE THE NEXT STEP</p><h2 id="results-title">Opportunities <span id="result-count">0</span></h2></div><span id="result-status" role="status" aria-live="polite">Your next move is out there.</span></div>
+      <div class="filters"><label class="range-label" for="score-filter">Minimum match <strong id="score-label">0%</strong><input id="score-filter" type="range" min="0" max="100" step="5" value="0"></label><label class="sr-only" for="source-filter">Source category</label><select id="source-filter"><option value="">All sources</option><option value="verified">Verified open</option><option>.gov</option><option>Enterprise</option><option>Regional</option><option>Community</option></select><label class="sr-only" for="mode-filter">Work arrangement</label><select id="mode-filter"><option value="">All work arrangements</option><option>Remote</option><option>Hybrid</option><option>Onsite</option><option>Unspecified</option></select><label class="sr-only" for="location-filter">Filter by location</label><input id="location-filter" placeholder="Filter by city or state"><label class="sr-only" for="sort-order">Sort results</label><select id="sort-order"><option value="match">Best match</option><option value="newest">Newest first</option><option value="deadline">Deadline soonest</option></select><label class="check-label" for="us-only"><input id="us-only" type="checkbox" checked> US &amp; remote only</label><button id="clear-filters" class="text-button">Reset filters</button></div>
+      <div id="job-feed" class="job-feed"></div><div class="empty-state" id="empty-state"><span class="empty-orbit" aria-hidden="true">◎</span><h3>A fresh start, full of possibility.</h3><p>Run your first scan to discover open internships<br>across companies, communities, and government.</p></div>
+      <button id="show-more" class="secondary" hidden>Show more opportunities</button>
+      <div id="portals" class="portal-panel" hidden><h3>Keep exploring</h3><p>These sources need a visit or API configuration. They are not included in your live result count.</p><div id="portal-links"></div></div>
+    </section>
+    <section id="how-it-works" class="how-it-works"><div><span>01</span><h3>Your skills, understood.</h3><p>Deterministic keyword matching identifies your skills, degree, graduation year, and state. Each role is scored on how many of its stated requirements you meet, whether it fits your field, and its location, level, and timing.</p></div><div><span>02</span><h3>Real sources. Live signals.</h3><p>Employer job boards, USAJobs, and community listings are queried together. Duplicate postings are merged, past-season roles are skipped, and top community matches are checked against the employer’s live posting.</p></div><div><span>03</span><h3>You choose the next step.</h3><p>The match score is a guide, not hiring odds. Each card shows the skills you share, the skills to brush up on, and anything that could rule the role out.</p></div></section>
+  </main><footer><a class="brand" href="/">Orbit<span>Intern</span><span class="footer-mark">↗</span></a><p>Find your direction. Make your move.</p><button id="clear-session" class="text-button">Clear this session</button></footer>
+</body></html>
