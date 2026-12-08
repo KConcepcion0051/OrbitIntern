@@ -144,7 +144,11 @@ def main(live=False):
                 page.locator('#export-csv').click()
             assert download.value.suggested_filename.endswith('.csv')
             csv = Path(download.value.path()).read_text(encoding='utf-8-sig')
-            assert 'matched_keywords' in csv and 'salary' in csv and 'application_type' in csv
+            assert csv.startswith('Match %,Fit,Role') and 'Skills you have' in csv and 'python, sql' in csv
+            with page.expect_download() as download:
+                page.locator('#export-xlsx').click()
+            assert download.value.suggested_filename == 'orbitintern-results.xlsx'
+            assert Path(download.value.path()).read_bytes()[:2] == b'PK'
             page.screenshot(path=str(output / 'results.png'), full_page=True)
             page.locator('#job-feed').screenshot(path=str(output / 'refined-cards.png'))
             page.set_viewport_size({"width": 390, "height": 844})

@@ -32,15 +32,31 @@ copy /y "requirements.runtime.txt" ".venv\orbitintern-runtime.txt" >nul || goto 
 :run
 if not defined ORBITINTERN_PORT set "ORBITINTERN_PORT=8000"
 echo.
-echo When startup completes, open http://127.0.0.1:%ORBITINTERN_PORT% in your browser.
-echo Keep this window open while testing. Press Ctrl+C to stop.
+echo OrbitIntern will open in your browser at http://127.0.0.1:%ORBITINTERN_PORT% when it is ready.
+echo Keep this window open while you use it. Press Ctrl+C or close this window to stop.
+rem Open the browser once the server answers (set ORBITINTERN_NO_BROWSER=1 to skip).
+if not defined ORBITINTERN_NO_BROWSER start "" /b powershell -NoProfile -WindowStyle Hidden -Command "$u='http://127.0.0.1:%ORBITINTERN_PORT%'; for($i=0; $i -lt 90; $i++){ try { Invoke-WebRequest -UseBasicParsing ($u + '/api/health') -TimeoutSec 2 | Out-Null; Start-Process $u; break } catch { Start-Sleep -Seconds 1 } }"
 ".venv\Scripts\python.exe" -m uvicorn src.main:app --host 127.0.0.1 --port "%ORBITINTERN_PORT%" --no-access-log
 if errorlevel 1 goto failed
 popd
 exit /b 0
 
 :missing_python
-echo Python 3.11 or newer is required. Install Python 3.13, then reopen this launcher.
+echo Python 3.11 or newer is required and was not found.
+where winget >nul 2>&1
+if errorlevel 1 goto python_manual
+choice /c YN /m "Install Python 3.13 for your Windows account now using winget"
+if errorlevel 2 goto python_manual
+winget install -e --id Python.Python.3.13 --scope user --accept-package-agreements --accept-source-agreements
+if errorlevel 1 goto python_manual
+echo.
+echo Python is installed. Close this window, then double-click Start-OrbitIntern.cmd again.
+pause
+exit /b 0
+
+:python_manual
+echo Install Python 3.13 from https://www.python.org/downloads/ and tick "Add python.exe to PATH",
+echo then double-click Start-OrbitIntern.cmd again.
 :failed
 echo.
 echo OrbitIntern could not start. See the error above and the testing guide.

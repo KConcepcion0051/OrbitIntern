@@ -2,7 +2,16 @@
 
 A local-first internship discovery app with deterministic skill matching, memory-only resume parsing, concurrent public feeds, and live topology and radar visualizations.
 
-## Run on Windows
+## Quick start (Windows)
+
+1. On this repository's GitHub page, click **Code → Download ZIP**, then right-click the downloaded file and choose **Extract All**.
+2. Open the extracted folder and double-click **`Start-OrbitIntern.cmd`**. If Windows shows "Windows protected your PC", click **More info → Run anyway**. This appears because the launcher was downloaded from the internet.
+3. The first run takes a minute or two to install its dependencies, then OrbitIntern opens in your browser at http://127.0.0.1:8000. If you don't have Python, the launcher offers to install it for you. Afterwards, run the launcher again.
+4. Keep the black window open while you use the app; close it to stop.
+
+Everything runs on your computer. There is no account, and your resume never leaves the machine. [TESTING.md](TESTING.md) has a guided walkthrough.
+
+## Run on Windows (details)
 
 Python 3.11 or newer is required. Double-click `Start-OrbitIntern.cmd` to create the local environment, install the pinned runtime dependencies, and launch the app. See [the coworker test guide](TESTING.md) for the offline sample, walkthrough, and startup help.
 
@@ -50,7 +59,7 @@ NASA OSTEM, DoD STEM, and configured employers without supported public feeds ap
 
 - The POST handler reads a bounded request stream directly into memory. It intentionally bypasses the framework's default multipart spooling. Files become `UploadFile` objects backed by `io.BytesIO`, never temporary files.
 - PDF and DOCX readers use in-memory buffers, which are closed on success and failure. Text is discarded after extracting the limited profile. The server keeps only the active scan's profile/listings, cancels workers on disconnect, and releases them at completion. There is no profile cache or durable storage.
-- The browser uses page memory only: no local storage, IndexedDB, service worker, or cookies. **Clear this session** aborts the scan and reloads. Exports save only listings when explicitly requested; the current filters apply to exports. Downloaded exports are intentionally user-retained files.
+- The browser uses page memory only: no local storage, IndexedDB, service worker, or cookies. **Clear this session** aborts the scan and reloads. Exports save only listings when explicitly requested; the current filters apply to exports. **Export Excel** and **Export CSV** send the filtered listings (not the resume) to the local server, which formats them in memory and returns the file. **Export JSON** is built in the browser. Downloaded exports are intentionally user-retained files.
 - Raw resumes, names, addresses, and skill text are never sent to employers. Outbound calls request public job boards, the same general USAJobs internship query for every profile, and (unless `ORBITINTERN_ENRICH=0`) public posting pages for your top title-only matches. Selected sources can imply a broad field; clicking Apply opens an external employer website.
 - App responses use `Cache-Control: no-store`; there is no request-body logging. This is application-level zero retention, not cryptographic memory erasure or control of operating-system swap, crash dumps, browser internals, proxies, or external sites.
 - The supported deployment is one loopback-bound process. Host validation and same-origin POST checks protect this local configuration. One concurrent scan, four outbound requests at once, a five-request/second pace, bounded responses, timeouts, and cancellation limit resource use. Do not turn this into a public multiworker service without a separate deployment review.
@@ -88,7 +97,7 @@ Title-only feeds (most community rows and keyless USAJobs) get a fixed, labeled 
 
 The **Best match** sort lowers each additional card from the same employer slightly, so one company's many postings do not crowd the top. **Newest first** and **Deadline soonest** are also available. **US & remote only** is on by default.
 
-Cards show title, company, location(s), match badge, term, verified-open and sponsorship/citizenship badges, deadline, salary/stipend, degree levels, and posting age. Missing logistics say **Not listed**. Pay uses explicit provider fields or a conservative currency-plus-pay-period/stipend pattern; amounts are not inferred from unrelated numbers. **Why this match** shows fit notes, the skills you have, the skills to brush up on, and a title-only notice where applicable. **How the score adds up** explains the mathematical contributions. CSV/JSON exports include the new fields. The renderer lives in `src/static/job_card.js`, imported by the existing `src/static/app.js` (there was no `src/static/js/app.js` in this project).
+Cards show title, company, location(s), match badge, term, verified-open and sponsorship/citizenship badges, deadline, salary/stipend, degree levels, and posting age. Missing logistics say **Not listed**. Pay uses explicit provider fields or a conservative currency-plus-pay-period/stipend pattern; amounts are not inferred from unrelated numbers. **Why this match** shows fit notes, the skills you have, the skills to brush up on, and a title-only notice where applicable. **How the score adds up** explains the mathematical contributions. Exports: **Excel** (frozen header, filters, column widths, color-coded match, clickable Apply links, plus an About sheet that explains the score), **CSV** (the same readable columns for any spreadsheet app), and **JSON** (every raw field). The renderer lives in `src/static/job_card.js`, imported by the existing `src/static/app.js` (there was no `src/static/js/app.js` in this project).
 
 A remote flag is set only with remote evidence; unspecified work arrangements stay unspecified. Exact canonical application URLs are deduplicated across feeds; some alternate URLs for the same role may remain.
 

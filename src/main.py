@@ -2,12 +2,14 @@ import json
 from contextlib import aclosing, asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src.config import FIELDS, ROOT
 from src.correlator.engine import correlate
+from src.export import to_csv, to_xlsx
 from src.fetcher.client import scan_events
 from src.fetcher.sample import SAMPLE_PROFILE, sample_sources
 from src.parser.classifier import classify
@@ -95,6 +97,37 @@ async def scan(request: Request):
             app.state.active_scans = 0
 
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
+
+
+MAX_EXPORT = 32 * 1024 * 1024
+
+
+@app.post("/api/export")
+async def export(request: Request):
+    """Formats listings the browser already holds; nothing is stored or logged."""
+    if not request.headers.get("content-type", "").startswith("application/json"):
+        raise HTTPException(415, "Send the listings as JSON.")
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body) + len(chunk) > MAX_EXPORT:
+            raise HTTPException(413, "Too many listings to export at once. Narrow your filters.")
+        body.extend(chunk)
+    try:
+        payload = json.loads(body)
+        fmt, roles, sample = payload["format"], payload["roles"], payload.get("sample") is True
+        if fmt == "csv":
+            content, media = to_csv(roles), "text/csv; charset=utf-8"
+        elif fmt == "xlsx":
+            content = await run_in_threadpool(to_xlsx, roles, sample)
+            media = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        else:
+            raise ValueError("Unsupported format")
+    except (ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(422, "Could not export these listings.") from exc
+    finally:
+        body.clear()
+    name = f"orbitintern-{'sample' if sample else 'results'}.{fmt}"
+    return Response(content, media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
 
 def encode(event):

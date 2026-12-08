@@ -308,8 +308,10 @@ function clearFilters() {
 $('#us-only').addEventListener('change', () => { visibleLimit = PAGE; render(); });
 $('#clear-filters').addEventListener('click', clearFilters);
 $('#show-more').addEventListener('click', () => { visibleLimit += PAGE; render(); });
-$('#export-csv').addEventListener('click', () => exportResults(filteredRoles(), 'csv', digest?.is_sample));
-$('#export-json').addEventListener('click', () => exportResults(filteredRoles(), 'json', digest?.is_sample));
+for (const format of ['xlsx', 'csv', 'json']) {
+  $(`#export-${format}`).addEventListener('click', () => exportResults(filteredRoles(), format, digest?.is_sample)
+    .catch(exc => addActivity(exc.message, 'error')));
+}
 $('#clear-session').addEventListener('click', () => { controller?.abort(); location.reload(); });
 window.addEventListener('pagehide', () => controller?.abort());
 
